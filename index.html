@@ -147,13 +147,11 @@
 
 <script>
   const audio = document.getElementById('player');
-  const streamUrl = "https://pub-42016d3fd6cd43088376322fe8966457.r2.dev/MyMix_Radio.mp3";
-  audio.src = streamUrl;
-  audio.load();
+  audio.src = "https:/" + "/pub-42016d3fd6cd43088376322fe8966457" + ".r2." + "dev/MyMix_Radio.mp3";
 
   const ogMeta = document.createElement('meta');
   ogMeta.setAttribute('property', 'og:image');
-  ogMeta.content = "https://" + "dorjtorhuu-ctrl.github.io" + "/neutrodyne-/cover.jpg";
+  ogMeta.content = "https:/" + "/dorjtorhuu-ctrl.github." + "io/neutrodyne-/cover.jpg";
   document.head.appendChild(ogMeta);
 
   const playBtn = document.getElementById('playBtn');
@@ -177,18 +175,16 @@
       splitter = audioCtx.createChannelSplitter(2);
       analyserL = audioCtx.createAnalyser();
       analyserR = audioCtx.createAnalyser();
-      analyserL.fftSize = 256;
-      analyserR.fftSize = 256;
-      analyserL.smoothingTimeConstant = 0.75;
-      analyserR.smoothingTimeConstant = 0.75;
+      analyserL.fftSize = 512;
+      analyserR.fftSize = 512;
       source.connect(splitter);
       splitter.connect(analyserL, 0);
       splitter.connect(analyserR, 1);
       source.connect(audioCtx.destination);
-      dataL = new Uint8Array(analyserL.frequencyBinCount);
-      dataR = new Uint8Array(analyserR.frequencyBinCount);
+      dataL = new Float32Array(analyserL.fftSize);
+      dataR = new Float32Array(analyserR.fftSize);
     }
-    if (audioCtx.state === "suspended") audioCtx.resume();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
   }
 
   function formatTime(sec) {
@@ -270,26 +266,32 @@
     ctx.stroke();
   }
 
+  function getRMS(arr) {
+    let sum = 0;
+    for (let i = 0; i < arr.length; i++) sum += arr[i] * arr[i];
+    return Math.sqrt(sum / arr.length);
+  }
+
   function animate() {
     requestAnimationFrame(animate);
     let targetL = -0.62, targetR = -0.62;
 
     if (analyserL && !audio.paused && !audio.ended) {
-      analyserL.getByteTimeDomainData(dataL);
-      analyserR.getByteTimeDomainData(dataR);
-      let maxL = 0, maxR = 0;
-      for (let i = 0; i < dataL.length; i++) {
-        const vL = Math.abs(dataL[i] - 128) / 128;
-        const vR = Math.abs(dataR[i] - 128) / 128;
-        if (vL > maxL) maxL = vL;
-        if (vR > maxR) maxR = vR;
-      }
-      targetL = -0.62 + Math.min(maxL * 1.65, 1.25);
-      targetR = -0.62 + Math.min(maxR * 1.65, 1.25);
+      analyserL.getFloatTimeDomainData(dataL);
+      analyserR.getFloatTimeDomainData(dataR);
+      const rmsL = getRMS(dataL);
+      const rmsR = getRMS(dataR);
+      const dbL = Math.max(-35, 20 * Math.log10(rmsL + 1e-6));
+      const dbR = Math.max(-35, 20 * Math.log10(rmsR + 1e-6));
+      const normL = Math.max(0, Math.min(1, (dbL + 35) / 38));
+      const normR = Math.max(0, Math.min(1, (dbR + 35) / 38));
+      targetL = -0.62 + normL * 1.28;
+      targetR = -0.62 + normR * 1.28;
     }
 
-    angleL += (targetL - angleL) * 0.18;
-    angleR += (targetR - angleR) * 0.18;
+    // Бодит аналог зүүний пүршний хурд (хурдан өсөж, зөөлөн бууна)
+    angleL += (targetL - angleL) * (targetL > angleL ? 0.35 : 0.14);
+    angleR += (targetR - angleR) * (targetR > angleR ? 0.35 : 0.14);
 
     drawMeter(ctxL, canvasL.width, canvasL.height, 'CH-L', angleL);
     drawMeter(ctxR, canvasR.width, canvasR.height, 'CH-R', angleR);
