@@ -150,7 +150,7 @@
   </audio>
 
 <script>
-  const audio = document.getElementById('player'); audio.src = "https://archive.org" + "/download/my-mix-radio/MyMix_Radio.mp3";
+  const audio = document.getElementById('player'); audio.src = "https://archive.org" + "/download/my-mix-radio/MyMix_Radio.flac";
   const playBtn = document.getElementById('playBtn');
   const statusText = document.getElementById('statusText');
   const seekBar = document.getElementById('seekBar');
@@ -247,7 +247,7 @@
     requestAnimationFrame(animate);
     let targetL = -0.62, targetR = -0.62;
 
-    if (!audio.paused && !audio.ended) {
+    if (!audio.paused && !audio.ended && audio.currentTime > 0) {
       phase += 0.14;
       const pulseL = (Math.sin(phase) + Math.sin(phase * 2.3) * 0.5 + 1.5) / 3;
       const pulseR = (Math.cos(phase * 0.9) + Math.sin(phase * 1.9) * 0.5 + 1.5) / 3;
