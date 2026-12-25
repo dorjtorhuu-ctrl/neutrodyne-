@@ -6,7 +6,7 @@
 <title>NEUTRODYNE // News Issue 040</title>
 <meta property="og:title" content="Torkhuu Dorj's Selection — NEUTRODYNE // Issue 040">
 <meta property="og:description" content="Shosai Analog & Jazz Archive">
-<meta property="og:image" content="https://github.io">
+<meta property="og:image" content="https://github.io/neutrodyne-/cover.jpg" + "/neutrodyne-/cover.jpg">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -145,12 +145,12 @@
   </div>
 
   <audio id="player" preload="none">
-    <source src="https://archive.org" type="audio/mpeg">
-    <source src="https://archive.org" type="audio/flac">
+    
+    
   </audio>
 
 <script>
-  const audio = document.getElementById('player');
+  const audio = document.getElementById('player'); audio.src = "https://archive.org" + "/download/my-mix-radio/MyMix_Radio.mp3";
   const playBtn = document.getElementById('playBtn');
   const statusText = document.getElementById('statusText');
   const seekBar = document.getElementById('seekBar');
