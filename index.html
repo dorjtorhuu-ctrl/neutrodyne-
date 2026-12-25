@@ -143,11 +143,11 @@
     </div>
   </div>
 
-  <audio id="player" preload="auto"></audio>
+  <audio id="player" crossorigin="anonymous" preload="auto"></audio>
 
 <script>
   const audio = document.getElementById('player');
-  const streamUrl = "https://pub-42016d3fd6cd43088376322fe896d457.r2.dev/MyMIx_Radio.mp3";
+  const streamUrl = "https://pub-42016d3fd6cd43088376322fe8966457.r2.dev/MyMix_Radio.mp3";
   audio.src = streamUrl;
   audio.load();
 
@@ -168,7 +168,28 @@
   const ctxR = canvasR.getContext('2d');
 
   let angleL = -0.62, angleR = -0.62;
-  let phase = 0;
+  let audioCtx, analyserL, analyserR, splitter, source, dataL, dataR;
+
+  function initWebAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      source = audioCtx.createMediaElementSource(audio);
+      splitter = audioCtx.createChannelSplitter(2);
+      analyserL = audioCtx.createAnalyser();
+      analyserR = audioCtx.createAnalyser();
+      analyserL.fftSize = 256;
+      analyserR.fftSize = 256;
+      analyserL.smoothingTimeConstant = 0.75;
+      analyserR.smoothingTimeConstant = 0.75;
+      source.connect(splitter);
+      splitter.connect(analyserL, 0);
+      splitter.connect(analyserR, 1);
+      source.connect(audioCtx.destination);
+      dataL = new Uint8Array(analyserL.frequencyBinCount);
+      dataR = new Uint8Array(analyserR.frequencyBinCount);
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  }
 
   function formatTime(sec) {
     if (isNaN(sec)) return "00:00";
@@ -178,6 +199,7 @@
   }
 
   playBtn.addEventListener('click', () => {
+    initWebAudio();
     if (audio.paused) {
       statusText.textContent = "ХОЛБОГДОЖ БАЙНА...";
       audio.play().then(() => {
@@ -252,12 +274,18 @@
     requestAnimationFrame(animate);
     let targetL = -0.62, targetR = -0.62;
 
-    if (!audio.paused && !audio.ended && audio.currentTime > 0) {
-      phase += 0.14;
-      const pulseL = (Math.sin(phase) + Math.sin(phase * 2.3) * 0.5 + 1.5) / 3;
-      const pulseR = (Math.cos(phase * 0.9) + Math.sin(phase * 1.9) * 0.5 + 1.5) / 3;
-      targetL = -0.45 + pulseL * 0.85;
-      targetR = -0.45 + pulseR * 0.85;
+    if (analyserL && !audio.paused && !audio.ended) {
+      analyserL.getByteTimeDomainData(dataL);
+      analyserR.getByteTimeDomainData(dataR);
+      let maxL = 0, maxR = 0;
+      for (let i = 0; i < dataL.length; i++) {
+        const vL = Math.abs(dataL[i] - 128) / 128;
+        const vR = Math.abs(dataR[i] - 128) / 128;
+        if (vL > maxL) maxL = vL;
+        if (vR > maxR) maxR = vR;
+      }
+      targetL = -0.62 + Math.min(maxL * 1.65, 1.25);
+      targetR = -0.62 + Math.min(maxR * 1.65, 1.25);
     }
 
     angleL += (targetL - angleL) * 0.18;
