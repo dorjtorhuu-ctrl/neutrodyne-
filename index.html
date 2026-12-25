@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEUTRODYNE // News Issue 040</title>
+<meta property="og:title" content="Torkhuu Dorj's Selection — NEUTRODYNE // Issue 040">
+<meta property="og:description" content="Shosai Analog & Lossless 24-bit Jazz Archive">
+<meta property="og:image" content="cover.jpg">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Courier New', Courier, monospace;
+    color: #F4F1EA;
+    background-color: #1A1917;
+    background-image: linear-gradient(rgba(16, 14, 12, 0.48), rgba(16, 14, 12, 0.72)), url('cover.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .console {
+    background: rgba(24, 22, 19, 0.84);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(244, 241, 234, 0.22);
+    border-radius: 12px;
+    padding: 34px;
+    max-width: 640px;
+    width: 100%;
+    box-shadow: 0 28px 60px rgba(0,0,0,0.75);
+    text-align: center;
+  }
+  .subtitle {
+    font-size: 11px;
+    letter-spacing: 3.5px;
+    color: #C8B99E;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 24px;
+    letter-spacing: 2.5px;
+    font-weight: normal;
+    margin-bottom: 24px;
+    color: #F4F1EA;
+  }
+  .vu-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .vu-box {
+    background: #1F1B16;
+    border: 2px solid #4A4235;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: inset 0 0 18px rgba(0,0,0,0.85);
+  }
+  canvas {
+    width: 100%;
+    height: 115px;
+    display: block;
+  }
+  .progress-wrap {
+    margin-bottom: 24px;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #3E372D;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #D98A3C;
+    cursor: pointer;
+  }
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #A89B84;
+    margin-top: 6px;
+  }
+  button {
+    background: #D98A3C;
+    color: #1A1917;
+    border: none;
+    padding: 13px 40px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  button:hover { background: #E89D52; }
+  .track-info {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #C8B99E;
+    letter-spacing: 0.8px;
+  }
+  @media (max-width: 520px) {
+    .vu-row { grid-template-columns: 1fr; }
+    .console { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+  <div class="console">
+    <div class="subtitle">Torkhuu Dorj's Selection</div>
+    <h1>NEUTRODYNE // ISSUE 040</h1>
+    
+    <div class="vu-row">
+      <div class="vu-box"><canvas id="vuLeft" width="260" height="115"></canvas></div>
+      <div class="vu-box"><canvas id="vuRight" width="260" height="115"></canvas></div>
+    </div>
+
+    <div class="progress-wrap">
+      <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1">
+      <div class="time-row">
+        <span id="curTime">00:00</span>
+        <span id="durTime">47:57</span>
+      </div>
+    </div>
+
+    <button id="playBtn">▶ PLAY / PAUSE</button>
+
+    <div class="track-info" id="statusText">
+      24-BIT FLAC • ШОСАЙ АУДИО АРХИВ
+    </div>
+  </div>
+
+  <audio id="player" crossorigin="anonymous" preload="none" src="https://archive.org"></audio>
+
+<script>
+  const audio = document.getElementById('player');
+  const playBtn = document.getElementById('playBtn');
+  const statusText = document.getElementById('statusText');
+  const seekBar = document.getElementById('seekBar');
+  const curTime = document.getElementById('curTime');
+  const durTime = document.getElementById('durTime');
+
+  const canvasL = document.getElementById('vuLeft');
+  const ctxL = canvasL.getContext('2d');
+  const canvasR = document.getElementById('vuRight');
+  const ctxR = canvasR.getContext('2d');
+
+  let audioCtx, analyserL, analyserR, splitter, source, dataL, dataR;
+  let angleL = -0.62, angleR = -0.62;
+
+  function formatTime(sec) {
+    if (isNaN(sec)) return "00:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+  }
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      source = audioCtx.createMediaElementSource(audio);
+      splitter = audioCtx.createChannelSplitter(2);
+      analyserL = audioCtx.createAnalyser();
+      analyserR = audioCtx.createAnalyser();
+      analyserL.fftSize = 256;
+      analyserR.fftSize = 256;
+
+      source.connect(splitter);
+      splitter.connect(analyserL, 0);
+      splitter.connect(analyserR, 1);
+      source.connect(audioCtx.destination);
+
+      dataL = new Uint8Array(analyserL.frequencyBinCount);
+      dataR = new Uint8Array(analyserR.frequencyBinCount);
+    }
+  }
+
+  playBtn.addEventListener('click', () => {
+    initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (audio.paused) {
+      statusText.textContent = "АЧААЛЖ БАЙНА (24-BIT FLAC)...";
+      audio.play().then(() => {
+        statusText.textContent = "ТОГЛОЖ БУЙ • NEUTRODYNE ISSUE 040";
+      }).catch(() => {
+        statusText.textContent = "ДАХИН ДАРНА УУ";
+      });
+    } else {
+      audio.pause();
+      statusText.textContent = "ТҮР ЗОГССОН";
+    }
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration) {
+      seekBar.value = (audio.currentTime / audio.duration) * 100;
+      curTime.textContent = formatTime(audio.currentTime);
+      durTime.textContent = formatTime(audio.duration);
+    }
+  });
+
+  seekBar.addEventListener('input', () => {
+    if (audio.duration) {
+      audio.currentTime = (seekBar.value / 100) * audio.duration;
+    }
+  });
+
+  function drawMeter(ctx, w, h, label, currentAngle) {
+    ctx.fillStyle = '#F2C97D';
+    ctx.fillRect(0, 0, w, h);
+
+    const grad = ctx.createRadialGradient(w/2, h/2, 15, w/2, h/2, 150);
+    grad.addColorStop(0, 'rgba(255, 244, 214, 0.45)');
+    grad.addColorStop(1, 'rgba(115, 70, 18, 0.48)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    const cx = w / 2, cy = 148, r = 112;
+    ctx.strokeStyle = '#2B2118';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, Math.PI * 1.28, Math.PI * 1.62);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#A62626';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, Math.PI * 1.62, Math.PI * 1.72);
+    ctx.stroke();
+
+    ctx.fillStyle = '#2B2118';
+    ctx.font = 'bold 12px Courier New';
+    ctx.fillText('VU • ' + label, cx - 26, 62);
+    ctx.font = '10px Courier New';
+    ctx.fillText('-20   -10   -3', cx - 58, 48);
+    ctx.fillStyle = '#A62626';
+    ctx.fillText('0  +3', cx + 32, 48);
+
+    const len = 118;
+    const nx = cx + Math.sin(currentAngle) * len;
+    const ny = cy - Math.cos(currentAngle) * len;
+
+    ctx.strokeStyle = '#1A1410';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(nx, ny);
+    ctx.stroke();
+  }
+
+  function animate() {
+    requestAnimationFrame(animate);
+    let lvlL = 0, lvlR = 0;
+
+    if (analyserL && !audio.paused) {
+      analyserL.getByteFrequencyData(dataL);
+      analyserR.getByteFrequencyData(dataR);
+      let sumL = 0, sumR = 0;
+      for (let i = 0; i < dataL.length; i++) {
+        sumL += dataL[i];
+        sumR += dataR[i];
+      }
+      lvlL = sumL / dataL.length / 255;
+      lvlR = sumR / dataR.length / 255;
+    }
+
+    const targetL = -0.62 + (lvlL * 1.32);
+    const targetR = -0.62 + (lvlR * 1.32);
+    angleL += (targetL - angleL) * 0.25;
+    angleR += (targetR - angleR) * 0.25;
+
+    drawMeter(ctxL, canvasL.width, canvasL.height, 'CH-L', angleL);
+    drawMeter(ctxR, canvasR.width, canvasR.height, 'CH-R', angleR);
+  }
+  animate();
+</script>
+</body>
+</html>
