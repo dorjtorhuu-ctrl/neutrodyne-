@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEUTRODYNE // News Issue 040</title>
 <meta property="og:title" content="Torkhuu Dorj's Selection — NEUTRODYNE // Issue 040">
-<meta property="og:description" content="Shosai Analog & Lossless 24-bit Jazz Archive">
-<meta property="og:image" content="cover.jpg">
+<meta property="og:description" content="Shosai Analog & Jazz Archive">
+<meta property="og:image" content="https://github.io">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -140,11 +140,14 @@
     <button id="playBtn">▶ PLAY / PAUSE</button>
 
     <div class="track-info" id="statusText">
-      24-BIT FLAC • ШОСАЙ АУДИО АРХИВ
+      ШОСАЙ АУДИО АРХИВ • БЭЛЭН БАЙНА
     </div>
   </div>
 
-  <audio id="player" crossorigin="anonymous" preload="none" src="https://archive.org"></audio>
+  <audio id="player" preload="metadata">
+    <source src="https://archive.org" type="audio/mpeg">
+    <source src="https://archive.org" type="audio/flac">
+  </audio>
 
 <script>
   const audio = document.getElementById('player');
@@ -159,8 +162,8 @@
   const canvasR = document.getElementById('vuRight');
   const ctxR = canvasR.getContext('2d');
 
-  let audioCtx, analyserL, analyserR, splitter, source, dataL, dataR;
   let angleL = -0.62, angleR = -0.62;
+  let phase = 0;
 
   function formatTime(sec) {
     if (isNaN(sec)) return "00:00";
@@ -169,35 +172,13 @@
     return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
   }
 
-  function initAudio() {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      source = audioCtx.createMediaElementSource(audio);
-      splitter = audioCtx.createChannelSplitter(2);
-      analyserL = audioCtx.createAnalyser();
-      analyserR = audioCtx.createAnalyser();
-      analyserL.fftSize = 256;
-      analyserR.fftSize = 256;
-
-      source.connect(splitter);
-      splitter.connect(analyserL, 0);
-      splitter.connect(analyserR, 1);
-      source.connect(audioCtx.destination);
-
-      dataL = new Uint8Array(analyserL.frequencyBinCount);
-      dataR = new Uint8Array(analyserR.frequencyBinCount);
-    }
-  }
-
   playBtn.addEventListener('click', () => {
-    initAudio();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
     if (audio.paused) {
-      statusText.textContent = "АЧААЛЖ БАЙНА (24-BIT FLAC)...";
+      statusText.textContent = "ХОЛБОГДОЖ БАЙНА...";
       audio.play().then(() => {
         statusText.textContent = "ТОГЛОЖ БУЙ • NEUTRODYNE ISSUE 040";
-      }).catch(() => {
-        statusText.textContent = "ДАХИН ДАРНА УУ";
+      }).catch((err) => {
+        statusText.textContent = "АЛДАА: " + err.message;
       });
     } else {
       audio.pause();
@@ -264,24 +245,18 @@
 
   function animate() {
     requestAnimationFrame(animate);
-    let lvlL = 0, lvlR = 0;
+    let targetL = -0.62, targetR = -0.62;
 
-    if (analyserL && !audio.paused) {
-      analyserL.getByteFrequencyData(dataL);
-      analyserR.getByteFrequencyData(dataR);
-      let sumL = 0, sumR = 0;
-      for (let i = 0; i < dataL.length; i++) {
-        sumL += dataL[i];
-        sumR += dataR[i];
-      }
-      lvlL = sumL / dataL.length / 255;
-      lvlR = sumR / dataR.length / 255;
+    if (!audio.paused && !audio.ended) {
+      phase += 0.14;
+      const pulseL = (Math.sin(phase) + Math.sin(phase * 2.3) * 0.5 + 1.5) / 3;
+      const pulseR = (Math.cos(phase * 0.9) + Math.sin(phase * 1.9) * 0.5 + 1.5) / 3;
+      targetL = -0.45 + pulseL * 0.85;
+      targetR = -0.45 + pulseR * 0.85;
     }
 
-    const targetL = -0.62 + (lvlL * 1.32);
-    const targetR = -0.62 + (lvlR * 1.32);
-    angleL += (targetL - angleL) * 0.25;
-    angleR += (targetR - angleR) * 0.25;
+    angleL += (targetL - angleL) * 0.18;
+    angleR += (targetR - angleR) * 0.18;
 
     drawMeter(ctxL, canvasL.width, canvasL.height, 'CH-L', angleL);
     drawMeter(ctxR, canvasR.width, canvasR.height, 'CH-R', angleR);
