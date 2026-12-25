@@ -6,7 +6,6 @@
 <title>NEUTRODYNE // News Issue 040</title>
 <meta property="og:title" content="Torkhuu Dorj's Selection — NEUTRODYNE // Issue 040">
 <meta property="og:description" content="Shosai Analog & Jazz Archive">
-<meta property="og:image" content="https://github.io/neutrodyne-/cover.jpg" + "/neutrodyne-/cover.jpg">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -144,10 +143,19 @@
     </div>
   </div>
 
-  <audio id="player" preload="none" src="https://pub-42016d3fd6cd43088376322fe8966457.r2.dev/MyMix_Radio.mp3"></audio>
+  <audio id="player" preload="auto"></audio>
 
 <script>
-  const audio = document.getElementById('player'); audio.src = "https://pub-42016d3fd6cd43088376322fe8966457.r2.dev/MyMix_Radio.mp3";
+  const audio = document.getElementById('player');
+  const streamUrl = "https://pub-42016d3fd6cd43088376322fe8966457.r2.dev/MyMix_Radio.mp3";
+  audio.src = streamUrl;
+  audio.load();
+
+  const ogMeta = document.createElement('meta');
+  ogMeta.setAttribute('property', 'og:image');
+  ogMeta.content = "https://" + "dorjtorhuu-ctrl.github.io" + "/neutrodyne-/cover.jpg";
+  document.head.appendChild(ogMeta);
+
   const playBtn = document.getElementById('playBtn');
   const statusText = document.getElementById('statusText');
   const seekBar = document.getElementById('seekBar');
