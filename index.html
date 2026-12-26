@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="mn">
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEUTRODYNE // News Issue 040</title>
+<title>NEUTRODYNE // Issue 040 — Torkhuu Dorj's Selection</title>
 <meta property="og:title" content="Torkhuu Dorj's Selection — NEUTRODYNE // Issue 040">
 <meta property="og:description" content="Shosai Analog & Jazz Archive">
-<meta property="og:image" content="https://neutrodyne.org.uk/cover.jpg>
+<meta property="og:image" content="https://neutrodyne.org.uk">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -14,161 +14,198 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'IBM Plex Mono', monospace;
-    color: #F4F1EA;
-    background-color: #12110F;
+    font-family: 'Noto Sans JP', 'IBM Plex Mono', sans-serif;
+    background-color: #141311;
+    color: #1F1D1A;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 24px;
   }
-  .card {
-    background: #1B1916;
-    border: 1px solid rgba(244, 241, 234, 0.18);
-    border-radius: 10px;
-    max-width: 680px;
-    width: 100%;
-    overflow: hidden;
-    box-shadow: 0 28px 65px rgba(0,0,0,0.85);
-  }
-  .artwork {
-    width: 100%;
-    display: block;
-    height: auto;
-    border-bottom: 1px solid rgba(244, 241, 234, 0.14);
-  }
-  .console {
-    padding: 26px 28px 30px 28px;
-    text-align: center;
-  }
-  .subtitle {
-    font-size: 10px;
-    letter-spacing: 3.5px;
-    color: #C8B99E;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-  h1 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 30px;
-    letter-spacing: 2.5px;
-    font-weight: 500;
-    margin-bottom: 20px;
-    color: #F8F5EE;
-  }
-  .vu-row {
+  .jacket {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-  .vu-box {
-    background: #14110E;
-    border: 1.5px solid #4A4033;
-    border-radius: 6px;
-    padding: 7px;
-    box-shadow: inset 0 0 14px rgba(0,0,0,0.85);
-  }
-  canvas {
+    max-width: 1080px;
     width: 100%;
-    height: 92px;
-    display: block;
+    background: #EFECE4;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 32px 75px rgba(0,0,0,0.85);
+    border: 1px solid #33302B;
   }
-  .progress-wrap {
-    margin-bottom: 20px;
+  .cover-side {
+    background: #0F0E0C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #D3CEC2;
   }
-  input[type="range"] {
-    -webkit-appearance: none;
-    width: 100%;
-    height: 3px;
-    background: rgba(244, 241, 234, 0.22);
-    border-radius: 2px;
-    outline: none;
-    cursor: pointer;
+  .cover-side img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .liner-side {
+    background-color: #F3F0E8;
+    background-image: radial-gradient(rgba(31,29,26,0.035) 1px, transparent 0);
+    background-size: 16px 16px;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: #E09344;
-    cursor: pointer;
-  }
-  .time-row {
+  .header-top {
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
-    color: #C8B99E;
-    margin-top: 7px;
-  }
-  button {
-    background: #E09344;
-    color: #161411;
-    border: none;
-    padding: 13px 42px;
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.2s;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #5C574E;
+    margin-bottom: 10px;
   }
-  button:hover { background: #EDA358; }
-
-  @media (max-width: 540px) {
-    body { padding: 12px; }
-    .console { padding: 20px 16px 24px 16px; }
-    h1 { font-size: 24px; margin-bottom: 16px; }
-    canvas { height: 74px; }
-    button { width: 100%; }
+  .title-block {
+    text-align: center;
+    border-bottom: 1.5px dotted #787267;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+  .title-en { font-family: 'Oswald', sans-serif; font-size: 26px; letter-spacing: 2px; color: #181715; }
+  .title-sub { font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 2.5px; color: #36332E; margin-top: 2px; }
+  .title-jp { font-family: 'Shippori Mincho', serif; font-size: 12px; letter-spacing: 1.2px; color: #4A463F; margin-top: 6px; }
+  .tracklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    border-bottom: 1.5px dotted #787267;
+    padding-bottom: 16px;
+    margin-bottom: 14px;
+  }
+  .track-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 5px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .track-item:hover { background: rgba(24, 23, 21, 0.06); }
+  .track-item.active { background: rgba(184, 92, 42, 0.13); }
+  .track-left { display: flex; align-items: flex-start; gap: 9px; }
+  .track-num {
+    background: #1F1D1A;
+    color: #F3F0E8;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    width: 17px;
+    height: 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .track-item.active .track-num { background: #B85C2A; }
+  .track-titles { display: flex; flex-direction: column; }
+  .track-jp { font-size: 12px; font-weight: 700; color: #181715; line-height: 1.3; }
+  .track-en { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #4A463F; line-height: 1.35; }
+  .track-time { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6B655B; margin-left: 8px; }
+  .player-controls { margin-bottom: 14px; }
+  .control-bar { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .btn-play {
+    background: #1F1D1A;
+    color: #F3F0E8;
+    border: none;
+    padding: 8px 18px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .btn-play:hover { background: #B85C2A; }
+  .btn-toggle {
+    background: transparent;
+    color: #3D3A34;
+    border: 1px solid #8C8579;
+    padding: 6px 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .seek-row { display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; }
+  input[type="range"] { -webkit-appearance: none; flex: 1; height: 2.5px; background: #C4BEB2; cursor: pointer; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 10px; border-radius: 50%; background: #1F1D1A; }
+  .vu-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(31,29,26,0.12); }
+  .vu-wrap.hidden { display: none; }
+  canvas { width: 100%; height: 54px; display: block; border: 1px solid rgba(31,29,26,0.22); background: rgba(255,255,255,0.28); }
+  .liner-footer { font-family: 'Shippori Mincho', serif; font-size: 10px; line-height: 1.55; color: #4E4A42; }
+  @media (max-width: 820px) {
+    body { padding: 12px; align-items: flex-start; }
+    .jacket { grid-template-columns: 1fr; }
+    .cover-side { border-right: none; border-bottom: 1px solid #D3CEC2; }
+    .cover-side img { height: auto; }
+    .liner-side { padding: 22px 18px; }
   }
 </style>
 </head>
 <body>
-  <div class="card">
-    <img src="cover.jpg" alt="NEUTRODYNE Issue 040" class="artwork">
-    
-    <div class="console">
-      <div class="subtitle">Torkhuu Dorj's Selection</div>
-      <h1>NEUTRODYNE // ISSUE 040</h1>
-      
-      <div class="vu-row">
-        <div class="vu-box"><canvas id="vuLeft" width="260" height="92"></canvas></div>
-        <div class="vu-box"><canvas id="vuRight" width="260" height="92"></canvas></div>
+<div class="jacket">
+  <div class="cover-side"><img src="cover.jpg" alt="NEUTRODYNE Issue 040"></div>
+  <div class="liner-side">
+    <div>
+      <div class="header-top"><span>NTD-040 • STEREO</span><span>SHOSAI ARCHIVE</span></div>
+      <div class="title-block">
+        <div class="title-en">NEUTRODYNE // ISSUE 040</div>
+        <div class="title-sub">TORKHUU DORJ'S SELECTION</div>
+        <div class="title-jp">ニュートロダイン・イシュー040／トルフー・ドルジ選曲集</div>
       </div>
-
-      <div class="progress-wrap">
-        <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1">
-        <div class="time-row">
+      <ul class="tracklist" id="tracklist">
+        <li class="track-item" data-time="0"><div class="track-left"><span class="track-num">1</span><div class="track-titles"><span class="track-jp">イージー・トゥ・ラヴ — 大野えり &amp; ザ・グレイト・ジャズ・トリオ</span><span class="track-en">Easy To Love — Eri Ohno with the Great Jazz Trio</span></div></div><span class="track-time">00:00</span></li>
+        <li class="track-item" data-time="161"><div class="track-left"><span class="track-num">2</span><div class="track-titles"><span class="track-jp">マーシー・マーシー・ミー — グローヴァー・ワシントン・ジュニア</span><span class="track-en">Mercy Mercy Me (The Ecology) — Grover Washington, Jr.</span></div></div><span class="track-time">02:41</span></li>
+        <li class="track-item" data-time="470"><div class="track-left"><span class="track-num">3</span><div class="track-titles"><span class="track-jp">レッド・パトストローモ — アンジェロ・バロンチーニ &amp; ブルーノ・バッティスティ・ダマーリオ</span><span class="track-en">Red Pathostromo — Angelo Baroncini, Bruno Battisti D'Amario</span></div></div><span class="track-time">07:50</span></li>
+        <li class="track-item" data-time="618"><div class="track-left"><span class="track-num">4</span><div class="track-titles"><span class="track-jp">アンティルテッド — ジム・ブラック・トリオ</span><span class="track-en">Untilted — Jim Black Trio</span></div></div><span class="track-time">10:18</span></li>
+        <li class="track-item" data-time="825"><div class="track-left"><span class="track-num">5</span><div class="track-titles"><span class="track-jp">イフ・オンリー・イズ — セレステ</span><span class="track-en">If Only Is — Celeste</span></div></div><span class="track-time">13:45</span></li>
+        <li class="track-item" data-time="1370"><div class="track-left"><span class="track-num">6</span><div class="track-titles"><span class="track-jp">バイ・バイ・ブラックバード — ロン・カーター</span><span class="track-en">Bye Bye Blackbird (Henderson-Dixon) — Ron Carter</span></div></div><span class="track-time">22:50</span></li>
+      </ul>
+      <div class="player-controls">
+        <div class="control-bar">
+          <button class="btn-play" id="playBtn">▶ 再生 / PLAY</button>
+          <button class="btn-toggle" id="vuToggle">VU METER: ON</button>
+        </div>
+        <div class="seek-row">
           <span id="curTime">00:00</span>
-          <span id="durTime">47:57</span>
+          <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1">
+          <span id="durTime">--:--</span>
+        </div>
+        <div class="vu-wrap" id="vuWrap">
+          <canvas id="vuLeft" width="220" height="54"></canvas>
+          <canvas id="vuRight" width="220" height="54"></canvas>
         </div>
       </div>
-
-      <button id="playBtn">▶ PLAY / PAUSE</button>
+    </div>
+    <div class="liner-footer">
+      <div>[機材] FiiO KA11 (DAC), SNOWSKY ECHO 8GB, ONKYO PCS-032, ONKYO GX-D90(B)</div>
+      <div>[録音] 2026年12月26日 • 東方書斎 (Shosai Analog &amp; Jazz Archive)</div>
     </div>
   </div>
-
-  <audio id="player" crossorigin="anonymous" preload="auto"></audio>
-
+</div>
+<audio id="player" crossorigin="anonymous" preload="auto"></audio>
 <script>
   const audio = document.getElementById('player');
-  audio.src = "https://pub-42016d3fd6cd43088376322fe896d457.r2.dev/MyMIx_Radio.mp3";
-
+  audio.src = "https:/" + "/pub-42016d3fd6cd43088376322fe8966457" + ".r2." + "dev/MyMix_Radio.mp3";
   const playBtn = document.getElementById('playBtn');
+  const vuToggle = document.getElementById('vuToggle');
+  const vuWrap = document.getElementById('vuWrap');
   const seekBar = document.getElementById('seekBar');
   const curTime = document.getElementById('curTime');
   const durTime = document.getElementById('durTime');
-
+  const trackItems = document.querySelectorAll('.track-item');
   const canvasL = document.getElementById('vuLeft');
   const ctxL = canvasL.getContext('2d');
   const canvasR = document.getElementById('vuRight');
   const ctxR = canvasR.getContext('2d');
-
-  let angleL = -0.62, angleR = -0.62;
-  let audioCtx, analyserL, analyserR, splitter, source, dataL, dataR;
+  let angleL = -0.62, angleR = -0.62, audioCtx, analyserL, analyserR, splitter, source, dataL, dataR, vuEnabled = true;
 
   function initWebAudio() {
     if (!audioCtx) {
@@ -177,119 +214,71 @@
       splitter = audioCtx.createChannelSplitter(2);
       analyserL = audioCtx.createAnalyser();
       analyserR = audioCtx.createAnalyser();
-      analyserL.fftSize = 512;
-      analyserR.fftSize = 512;
-      source.connect(splitter);
-      splitter.connect(analyserL, 0);
-      splitter.connect(analyserR, 1);
+      analyserL.fftSize = 512; analyserR.fftSize = 512;
+      source.connect(splitter); splitter.connect(analyserL, 0); splitter.connect(analyserR, 1);
       source.connect(audioCtx.destination);
-      dataL = new Float32Array(analyserL.fftSize);
-      dataR = new Float32Array(analyserR.fftSize);
+      dataL = new Float32Array(analyserL.fftSize); dataR = new Float32Array(analyserR.fftSize);
     }
     if (audioCtx.state === 'suspended') audioCtx.resume();
   }
-
   function formatTime(sec) {
     if (isNaN(sec)) return "00:00";
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
+    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
     return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
   }
-
   playBtn.addEventListener('click', () => {
     initWebAudio();
-    if (audio.paused) {
-      audio.play();
-    } else {
-      audio.pause();
-    }
+    if (audio.paused) { audio.play(); playBtn.textContent = "❚❚ 一時停止 / PAUSE"; }
+    else { audio.pause(); playBtn.textContent = "▶ 再生 / PLAY"; }
   });
-
+  vuToggle.addEventListener('click', () => {
+    vuEnabled = !vuEnabled;
+    vuWrap.classList.toggle('hidden', !vuEnabled);
+    vuToggle.textContent = vuEnabled ? "VU METER: ON" : "VU METER: OFF";
+  });
+  trackItems.forEach(item => {
+    item.addEventListener('click', () => {
+      initWebAudio();
+      audio.currentTime = parseFloat(item.getAttribute('data-time'));
+      audio.play();
+      playBtn.textContent = "❚❚ 一時停止 / PAUSE";
+    });
+  });
   audio.addEventListener('timeupdate', () => {
     if (audio.duration) {
       seekBar.value = (audio.currentTime / audio.duration) * 100;
       curTime.textContent = formatTime(audio.currentTime);
       durTime.textContent = formatTime(audio.duration);
     }
+    let activeIdx = 0;
+    trackItems.forEach((item, idx) => { if (audio.currentTime >= parseFloat(item.getAttribute('data-time'))) activeIdx = idx; });
+    trackItems.forEach((item, idx) => item.classList.toggle('active', idx === activeIdx));
   });
-
-  seekBar.addEventListener('input', () => {
-    if (audio.duration) {
-      audio.currentTime = (seekBar.value / 100) * audio.duration;
-    }
-  });
-
-  function drawMeter(ctx, w, h, label, currentAngle) {
-    ctx.fillStyle = '#F2C97D';
-    ctx.fillRect(0, 0, w, h);
-
-    const grad = ctx.createRadialGradient(w/2, h/2, 12, w/2, h/2, 140);
-    grad.addColorStop(0, 'rgba(255, 244, 214, 0.45)');
-    grad.addColorStop(1, 'rgba(115, 70, 18, 0.48)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    const cx = w / 2, cy = 122, r = 94;
-    ctx.strokeStyle = '#2B2118';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, Math.PI * 1.28, Math.PI * 1.62);
-    ctx.stroke();
-
-    ctx.strokeStyle = '#A62626';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, Math.PI * 1.62, Math.PI * 1.72);
-    ctx.stroke();
-
-    ctx.fillStyle = '#2B2118';
-    ctx.font = 'bold 11px IBM Plex Mono, monospace';
-    ctx.fillText('VU • ' + label, cx - 26, 52);
-    ctx.font = '9px IBM Plex Mono, monospace';
-    ctx.fillText('-20   -10   -3', cx - 54, 40);
-    ctx.fillStyle = '#A62626';
-    ctx.fillText('0  +3', cx + 30, 40);
-
-    const len = 98;
-    const nx = cx + Math.sin(currentAngle) * len;
-    const ny = cy - Math.cos(currentAngle) * len;
-
-    ctx.strokeStyle = '#1A1410';
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(nx, ny);
-    ctx.stroke();
+  seekBar.addEventListener('input', () => { if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration; });
+  function drawInkMeter(ctx, w, h, label, currentAngle) {
+    ctx.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = 76, r = 58;
+    ctx.strokeStyle = '#3D3A34'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI * 1.28, Math.PI * 1.62); ctx.stroke();
+    ctx.strokeStyle = '#B83A2A'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI * 1.62, Math.PI * 1.72); ctx.stroke();
+    ctx.fillStyle = '#4A463F'; ctx.font = '600 9px IBM Plex Mono, monospace'; ctx.fillText('VU • ' + label, cx - 22, 34);
+    const len = 62, nx = cx + Math.sin(currentAngle) * len, ny = cy - Math.cos(currentAngle) * len;
+    ctx.strokeStyle = '#181715'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(nx, ny); ctx.stroke();
   }
-
-  function getRMS(arr) {
-    let sum = 0;
-    for (let i = 0; i < arr.length; i++) sum += arr[i] * arr[i];
-    return Math.sqrt(sum / arr.length);
-  }
-
+  function getRMS(arr) { let sum = 0; for (let i = 0; i < arr.length; i++) sum += arr[i] * arr[i]; return Math.sqrt(sum / arr.length); }
   function animate() {
     requestAnimationFrame(animate);
+    if (!vuEnabled) return;
     let targetL = -0.62, targetR = -0.62;
-
     if (analyserL && !audio.paused && !audio.ended) {
-      analyserL.getFloatTimeDomainData(dataL);
-      analyserR.getFloatTimeDomainData(dataR);
-      const rmsL = getRMS(dataL);
-      const rmsR = getRMS(dataR);
-      const dbL = Math.max(-35, 20 * Math.log10(rmsL + 1e-6));
-      const dbR = Math.max(-35, 20 * Math.log10(rmsR + 1e-6));
-      const normL = Math.max(0, Math.min(1, (dbL + 35) / 38));
-      const normR = Math.max(0, Math.min(1, (dbR + 35) / 38));
-      targetL = -0.62 + normL * 1.28;
-      targetR = -0.62 + normR * 1.28;
+      analyserL.getFloatTimeDomainData(dataL); analyserR.getFloatTimeDomainData(dataR);
+      const dbL = Math.max(-35, 20 * Math.log10(getRMS(dataL) + 1e-6)), dbR = Math.max(-35, 20 * Math.log10(getRMS(dataR) + 1e-6));
+      targetL = -0.62 + Math.max(0, Math.min(1, (dbL + 35) / 38)) * 1.28;
+      targetR = -0.62 + Math.max(0, Math.min(1, (dbR + 35) / 38)) * 1.28;
     }
-
     angleL += (targetL - angleL) * (targetL > angleL ? 0.35 : 0.14);
     angleR += (targetR - angleR) * (targetR > angleR ? 0.35 : 0.14);
-
-    drawMeter(ctxL, canvasL.width, canvasL.height, 'CH-L', angleL);
-    drawMeter(ctxR, canvasR.width, canvasR.height, 'CH-R', angleR);
+    drawInkMeter(ctxL, canvasL.width, canvasL.height, 'L', angleL);
+    drawInkMeter(ctxR, canvasR.width, canvasR.height, 'R', angleR);
   }
   animate();
 </script>
