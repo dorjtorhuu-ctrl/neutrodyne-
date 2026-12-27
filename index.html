@@ -21,18 +21,18 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 0;
   }
   .jacket {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    max-width: 1080px;
-    width: 100%;
+    width: 100vw;
+    min-height: 100vh;
     background: #EFECE4;
-    border-radius: 4px;
+    border-radius: 0;
     overflow: hidden;
     box-shadow: 0 32px 75px rgba(0,0,0,0.85);
-    border: 1px solid #33302B;
+    border: none;
   }
   .cover-side {
     background: #0F0E0C;
@@ -88,7 +88,7 @@
     padding-bottom: 14px;
     margin-bottom: 16px;
   }
-  .title-en { font-family: 'Oswald', sans-serif; font-size: 26px; letter-spacing: 2px; color: #181715; }
+  .title-en { font-family: 'Oswald', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: 2px; color: #0F0E0C; white-space: nowrap; }
   .title-sub { font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 2.5px; color: #36332E; margin-top: 2px; }
   .title-jp { font-family: 'Shippori Mincho', serif; font-size: 12px; letter-spacing: 1.2px; color: #4A463F; margin-top: 6px; }
   .tracklist {
@@ -166,7 +166,8 @@
   .liner-footer { font-family: 'Shippori Mincho', serif; font-size: 10px; line-height: 1.55; color: #4E4A42; }
   @media (max-width: 820px) {
     body { padding: 12px; align-items: flex-start; }
-    .jacket { grid-template-columns: 1fr; }
+    .jacket { width: 100%; min-height: auto; border-radius: 4px; border: 1px solid #33302B; grid-template-columns: 1fr; }
+    .title-en { font-size: 21px; letter-spacing: 1.5px; }
     .cover-side { border-right: none; border-bottom: 1px solid #D3CEC2; }
     .cover-side img { height: auto; }
     .liner-side { padding: 22px 18px; }
@@ -222,7 +223,7 @@
       titleEn: "NEUTRODYNE // ISSUE 041",
       titleJp: "ニュートロダイン・イシュー041／トルフー・ドルジ選曲集",
       cover: "cover041.jpg",
-      audioUrl: "https://pub-42016d3fd6cd43088376322fe896d457.r2.dev/NTD%20041.mp3",
+      audioUrl: "https:/" + "/pub-42016d3fd6cd43088376322fe8966457" + ".r2." + "dev/NTD-041.mp3",
       date: "[録音] 2026年12月27日 • 東方書斎 (Shosai Analog & Jazz Archive)",
       tracks: [
         { jp: "ステアウェイ・トゥ・ザ・スターズ — ケヴィン・マホガニー", en: "Stairway To The Stars — Kevin Mahogany", time: "00:00", sec: 0 },
@@ -239,7 +240,7 @@
       titleEn: "NEUTRODYNE // ISSUE 040",
       titleJp: "ニュートロダイン・イシュー040／トルフー・ドルジ選曲集",
       cover: "cover.jpg",
-      audioUrl: "https://pub-42016d3fd6cd43088376322fe896d457.r2.dev/NTD%20040.mp3",
+      audioUrl: "https:/" + "/pub-42016d3fd6cd43088376322fe8966457" + ".r2." + "dev/MyMix_Radio.mp3",
       date: "[録音] 2026年12月26日 • 東方書斎 (Shosai Analog & Jazz Archive)",
       tracks: [
         { jp: "イージー・トゥ・ラヴ — 大野えり & ザ・グレイト・ジャズ・トリオ", en: "Easy To Love — Eri Ohno with the Great Jazz Trio", time: "00:00", sec: 0 },
